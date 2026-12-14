@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 보안 설정: 외부로는 Google 애널리틱스 주소에만 연결할 수 있다. 점검 답변은 어디로도 보내지 않는다. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'none'; base-uri 'none'">
+  <title>외국인관광 도시민박업(외도민) 셀프 등록 준비 · 요건 자가 점검</title>
+  <meta name="description" content="외도민 등록 전에 기본 요건(도시지역, 본인 거주, 주택 용도, 연면적 230㎡)을 1분 만에 점검하고, 준비할 서류 목록과 2027년 2월부터 바뀌는 의무를 확인하세요.">
+  <link rel="canonical" href="https://pbh003322.github.io/homestay-kit/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="외도민 셀프 등록 준비 · 요건 자가 점검">
+  <meta property="og:description" content="기본 요건 1분 점검, 준비 서류 목록, 2027년 2월부터 바뀌는 의무 정리">
+  <meta property="og:url" content="https://pbh003322.github.io/homestay-kit/">
+  <link rel="stylesheet" href="style.css?v=20261214">
+  <script src="analytics.js?v=20261214"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>외도민 셀프 등록 준비</h1>
+      <p class="lead">외국인관광 도시민박업을 직접 등록하려는 분을 위한 <strong>기본 요건 자가 점검</strong>과 준비 목록입니다.</p>
+      <p class="privacy">답변은 이 브라우저 안에서만 계산되며 어디로도 보내지 않습니다.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card notice-card" aria-labelledby="newsTitle">
+      <h2 id="newsTitle">지금 확인해야 하는 이유</h2>
+      <ul class="plain">
+        <li><strong>숙박 플랫폼 중개 제한:</strong> 영업신고증 없는 숙소를 중개한 플랫폼에 과태료 500만 원 (공중위생관리법 시행령 개정, 보건복지부 2026-10-19 발표).</li>
+        <li><strong>2027년 2월 1일부터:</strong> 외도민 사업자는 매년 안전·위생 교육을 받아야 하고, 숙소에 불법카메라를 두면 사업정지·등록취소 대상이 됩니다. 성범죄 경력에 따른 결격사유도 생깁니다. (관광진흥법 제14조의2·제20조의3·제20조의4)</li>
+        <li><strong>교육 세부안:</strong> 연 3시간, 집합 또는 인터넷 교육. 미이수 과태료 20만·40만·80만 원(1·2·3차). 2026-11-10 입법예고된 안이라 바뀔 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="checkTitle">
+      <h2 id="checkTitle"><span class="step">1</span> 기본 요건 자가 점검 (1분)</h2>
+      <div id="questions"></div>
+      <div class="row end">
+        <button type="button" id="runBtn" class="primary">점검 결과 보기</button>
+      </div>
+      <p id="checkMsg" class="msg" hidden></p>
+    </section>
+
+    <section id="result" class="card" hidden aria-live="polite">
+      <h2>점검 결과 (참고용)</h2>
+      <p id="resultSummary" class="summary"></p>
+      <div id="blockersBox" hidden><h3>대상이 아닐 수 있는 이유</h3><ul id="blockers"></ul></div>
+      <div id="checksBox" hidden><h3>먼저 확인해 볼 것</h3><ul id="checks"></ul></div>
+      <div id="prepareBox" hidden><h3>일반적으로 준비하는 것</h3><ul id="prepare"></ul></div>
+      <p class="muted small">구청마다 요구 서류와 동의 범위가 다릅니다. 최종 요건은 관할 구청 관광 담당 부서에 확인하세요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="flowTitle">
+      <h2 id="flowTitle"><span class="step">2</span> 등록 흐름 예시 (강동구 안내 기준)</h2>
+      <ol class="flow">
+        <li>등록신청서와 구비서류 제출 (수수료 2만 원)</li>
+        <li>결격사유 조회 (3~4일)</li>
+        <li>현장실사 — 신청 7~10일 뒤, 소방서와 합동 점검</li>
+        <li>등록증 교부 (처리기간 14일, 보완 요청이 있으면 늘어남)</li>
+      </ol>
+      <p class="muted small">출처: 강동구청 「2026년 외국인관광 도시민박업 신규 등록 신청방법 안내」(2026-09-30 게시). 다른 구는 절차와 기간이 다를 수 있습니다.</p>
+    </section>
+
+    <section id="offers" class="card paid" aria-labelledby="offerTitle">
+      <h2 id="offerTitle"><span class="step">3</span> 준비 중인 상품</h2>
+      <div class="paid-grid">
+        <button type="button" class="offer" data-intent="intent_kit_49000">
+          <span class="offer-title">구별 셀프 등록 키트</span>
+          <span class="offer-desc">우리 구 기준 서류 체크리스트, 입주민 동의서·요금표·사업계획서 작성 예시, 현장실사 때 자주 받는 질문, 자주 보완 요청받는 항목 정리.</span>
+          <span class="offer-price">49,000원</span>
+        </button>
+        <button type="button" class="offer" data-intent="intent_alert_4900">
+          <span class="offer-title">등록 후 의무 일정 알림</span>
+          <span class="offer-desc">안전·위생 교육 기한, 바뀌는 법령과 구청 공지를 놓치지 않게 이메일로 알려 드려요.</span>
+          <span class="offer-price">월 4,900원</span>
+        </button>
+      </div>
+      <p class="muted small">서류를 대신 작성하거나 제출해 드리지 않습니다. 직접 준비하실 수 있도록 자료를 드리는 상품입니다.</p>
+    </section>
+  </main>
+
+  <dialog id="fakeDoor" aria-labelledby="fdTitle">
+    <h2 id="fdTitle">정식 출시 준비 중입니다</h2>
+    <p id="fdPlan" class="muted"></p>
+    <p>출시 알림을 원하시면 아래 버튼으로 연락처를 남겨 주세요. 준비되면 가장 먼저 알려 드리겠습니다.</p>
+    <div class="row end">
+      <a id="notifyLink" class="primary btn-link" href="#" target="_blank" rel="noopener">출시 알림 신청하기</a>
+      <button type="button" id="fdClose" class="ghost">닫기</button>
+    </div>
+    <p id="notifyPending" class="muted small" hidden>알림 신청 양식을 준비하고 있습니다. 조금만 기다려 주세요.</p>
+  </dialog>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>안내</strong> 이 페이지는 공개된 법령과 구청 안내를 정리한 일반 정보이며, 개별 사안에 대한 판단이나 등록 결과를 보장하지 않습니다. 서류 작성·제출은 신청인이 직접 하셔야 합니다.</p>
+      <p>근거: 관광진흥법 제3조·제14조의2·제20조의3·제20조의4, 같은 법 시행령 제2조, 「관광진흥법 시행령·시행규칙 일부개정령안」 입법예고(문화체육관광부 2026-11-10), 공중위생관리법 시행령 개정(보건복지부 2026-10-19). 정리 기준일 2026-12-14.</p>
+      <p id="gaNotice" hidden>방문 통계를 위해 Google 애널리틱스(쿠키 사용)를 씁니다. 버튼을 누른 기록만 남고, 점검 답변은 보내지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script src="check.js?v=20261214"></script>
+  <script src="app.js?v=20261214"></script>
+</body>
+</html>
